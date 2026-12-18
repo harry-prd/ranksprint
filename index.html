@@ -3,20 +3,84 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10151d"><meta name="description" content="RankSprint – catat progres rank, target bintang harian, dan rencana menuju Mythical Immortal.">
-<title>RankSprint — Rank progress tracker</title>
+<title>RankSprint v1.3 — Target harian & pengingat jeda</title>
 <style>
 :root{--bg:#10151d;--panel:#181f2b;--panel2:#202939;--line:#303a49;--muted:#9ea9bc;--text:#f2f5f9;--accent:#c5fb60;--cyan:#75e0f1;--danger:#ff858f;--radius:18px;--shadow:0 12px 30px #090b1033;--side:230px}
-*{box-sizing:border-box;scroll-margin-top:24px}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}a{color:var(--cyan);text-decoration:none}h1,h2,h3,p{margin:0}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.sidebar{position:fixed;inset:0 auto 0 0;width:var(--side);background:#131923;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:28px 18px;z-index:10}.brand{display:flex;align-items:center;gap:12px;padding:0 8px 26px;font-size:22px;font-weight:850;letter-spacing:-1.1px}.brandmark{width:37px;height:37px;border-radius:11px;background:var(--accent);color:#10151d;display:grid;place-items:center;font-size:24px;transform:rotate(-7deg);box-shadow:0 0 24px #c5fb6027}.brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:2px;font-weight:700}.nav{display:grid;gap:6px;list-style:none;padding:0;margin:0}.nav a{color:var(--muted);display:flex;gap:11px;align-items:center;padding:12px 13px;border-radius:11px;font-weight:650}.nav a:hover,.nav a.active{background:#242e37;color:var(--accent)}.nav i{font-style:normal;width:20px;text-align:center;font-size:16px}.sidefoot{margin-top:auto;padding:14px 9px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}.sidefoot b{color:var(--text)}.main{margin-left:var(--side);max-width:1600px;padding:30px clamp(20px,3vw,48px) 50px}.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:24px}.eyebrow{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:800;color:var(--muted)}h1{font-size:clamp(27px,3.1vw,40px);letter-spacing:-1.8px;line-height:1.2;margin:6px 0}.muted{color:var(--muted)}.small{font-size:12px}.pill{display:inline-flex;align-items:center;gap:6px;background:#28352b;color:var(--accent);padding:6px 10px;border:1px solid #3b5133;border-radius:100px;font-weight:700;font-size:11px;white-space:nowrap}.dot{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 15px;border-radius:10px;font-weight:750;text-align:center;min-height:42px}.btn:hover{filter:brightness(1.14)}.btn.primary{background:var(--accent);color:#182008;border-color:var(--accent)}.btn.ghost{background:transparent}.btn.danger{color:var(--danger)}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap}.notice{margin-bottom:18px;padding:12px 16px;background:#242b21;border:1px solid #506041;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:12px}.notice p{color:#d5e4c4;font-size:13px}.grid{display:grid;gap:16px}.hero-grid{grid-template-columns:1.15fr .85fr}.card{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:21px;box-shadow:var(--shadow);min-width:0}.card h2{font-size:17px;letter-spacing:-.4px}.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 95% -25%,#3c4e3c 0,transparent 59%),var(--panel);border-color:#41513d}.hero::after{content:"";position:absolute;top:-90px;right:-80px;width:240px;height:240px;border:1px solid #beff5720;border-radius:50%;box-shadow:0 0 0 24px #beff5708,0 0 0 60px #beff5708,0 0 0 96px #beff5705;pointer-events:none}.hero>*{position:relative;z-index:1}.today-content{display:flex;align-items:center;gap:22px;margin:18px 0 20px}.ring{--p:0;flex:0 0 auto;width:142px;height:142px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%),#343d35 0);display:grid;place-items:center;box-shadow:0 0 20px #b9ff5021}.ring>div{width:123px;height:123px;border-radius:50%;background:#1b2426;display:flex;flex-direction:column;justify-content:center;align-items:center}.ring strong{font-size:34px;line-height:1.1;letter-spacing:-2px}.ring small{font-size:11px;color:#a0ad9e}.big{font-size:35px;line-height:1.15;letter-spacing:-1.5px;font-weight:850}.star{color:var(--accent)}.target-rank{font-size:22px;font-weight:800;letter-spacing:-.6px;line-height:1.2;margin:7px 0 5px}.progress{height:9px;background:#303b49;border-radius:10px;overflow:hidden}.progress>span{height:100%;display:block;border-radius:10px;background:linear-gradient(90deg,#93d548,var(--accent));min-width:0;transition:width .3s}.progress.cyan>span{background:var(--cyan)}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.rankbox{display:flex;align-items:center;gap:16px;margin:14px 0 18px}.rank-symbol{width:76px;height:76px;background:#29394a;border:1px solid #567383;border-radius:22px;display:grid;place-items:center;transform:rotate(-6deg);font-size:33px;color:var(--cyan);box-shadow:inset 0 0 18px #75e0f12f;flex-shrink:0}.rankbox strong{font-size:24px;line-height:1.2;display:block;letter-spacing:-.8px}.metrics{grid-template-columns:repeat(4,1fr);margin-top:16px}.metric{padding:16px 18px}.metric .value{font-size:29px;line-height:1.3;font-weight:850;letter-spacing:-1.1px;margin-top:4px}.metric .value span{font-size:14px;color:var(--muted);letter-spacing:0}.section{margin-top:26px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.section-title h2{font-size:22px;letter-spacing:-.65px}.match-grid{grid-template-columns:1.12fr .88fr}.match-buttons{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.match-btn{border:1px solid var(--line);background:var(--panel2);padding:14px;border-radius:12px;color:var(--text);text-align:left;display:flex;gap:10px;align-items:center;min-height:65px;font-weight:750}.match-btn:hover{border-color:var(--accent)}.match-btn b{font-size:20px;display:inline-grid;place-items:center;min-width:36px;height:36px;border-radius:9px;background:#263d2b;color:var(--accent)}.match-btn.loss b{background:#482c38;color:var(--danger)}.match-btn.protect b{background:#293e4b;color:var(--cyan)}.match-btn small{display:block;font-weight:400;color:var(--muted);font-size:11px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field label,.field>span{font-size:12px;font-weight:700;color:#b5c0d1}.field input,.field select{width:100%;background:#111720;color:var(--text);border:1px solid #3a4759;border-radius:9px;min-height:42px;padding:9px 10px;min-width:0}.field input:disabled,.field select:disabled{opacity:.5}.field input[type=checkbox]{width:auto;min-height:0;accent-color:var(--accent)}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pointrow{margin:13px 0}.pointrow .row{margin-bottom:7px}.point-inputs{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-top:15px}.planner-grid{grid-template-columns:1fr 1fr}.result-strip{background:#202e2a;border:1px solid #3d503d;padding:16px;border-radius:13px;margin-top:15px}.result-strip strong{font-size:26px;line-height:1.25;letter-spacing:-.8px;color:var(--accent)}.forecast-list{display:grid;gap:9px;margin-top:14px}.forecast-list .row{padding:10px 0;border-bottom:1px solid var(--line)}.forecast-list .row:last-child{border:0}.weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:10px 0}.weekday{display:flex;align-items:center;justify-content:center;padding:9px 0;border:1px solid var(--line);border-radius:7px;background:#121923;color:var(--muted);font-size:12px;cursor:pointer}.weekday:has(input:checked){color:var(--accent);background:#2c3827;border-color:#4f653b}.weekday input{position:absolute;opacity:0;width:1px;height:1px}.weekday:focus-within{outline:2px solid var(--cyan)}.chart{height:163px;display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:stretch;margin-top:12px}.chart-col{display:grid;grid-template-rows:1fr 22px;gap:6px;text-align:center;min-width:0}.bararea{height:100%;position:relative;display:flex;align-items:flex-end;justify-content:center;background:#141b24;border-radius:9px;overflow:hidden}.bararea span{position:relative;width:52%;max-width:34px;border-radius:6px 6px 0 0;background:var(--accent);height:0;min-height:2px}.bararea span.negative{background:var(--danger)}.bararea span.zero{background:#5c697a}.bararea .barlabel{position:absolute;top:4px;left:0;right:0;font-size:11px;font-weight:750;color:var(--text);z-index:1}.chart-col small{font-size:11px;color:var(--muted);white-space:nowrap}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}th{text-align:left;color:var(--muted);font-weight:650;font-size:11px;letter-spacing:.4px;text-transform:uppercase}th,td{padding:10px 8px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{padding-left:0}td:last-child{text-align:right}.delta.pos{color:var(--accent)}.delta.neg{color:var(--danger)}.empty{padding:26px 4px;color:var(--muted);text-align:center}.history-grid{grid-template-columns:.9fr 1.1fr}.footer{margin-top:22px;color:var(--muted);font-size:11px;line-height:1.6}.footer a{color:var(--muted);text-decoration:underline}.dialog{color:var(--text);background:var(--panel);border:1px solid #455166;border-radius:20px;padding:22px;width:min(560px,calc(100% - 28px));max-height:90dvh;overflow:auto;box-shadow:0 20px 90px #0008}.dialog::backdrop{background:#06080cba;backdrop-filter:blur(4px)}.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.close{background:transparent;color:var(--muted);border:0;font-size:24px;line-height:1;padding:4px 8px}.form-section{border-top:1px solid var(--line);padding-top:13px;margin-top:14px}.form-section h3{font-size:14px;margin-bottom:9px}.dialog .actions{justify-content:flex-end;margin-top:18px}.toast{position:fixed;right:22px;bottom:20px;background:#283527;border:1px solid #63834d;color:#ecffd4;padding:13px 16px;border-radius:12px;z-index:30;box-shadow:var(--shadow);max-width:calc(100% - 44px)}.hidden,[hidden]{display:none!important}.reminder-row{display:grid;grid-template-columns:1fr 1.2fr;gap:10px;align-items:end}.warn{color:#ffcf81}.divider{height:1px;background:var(--line);margin:15px 0}.help{font-size:12px;color:var(--muted);margin-top:9px}.editlink{border:0;background:transparent;color:var(--cyan);font-weight:750;padding:3px;cursor:pointer}.details summary{cursor:pointer;color:var(--muted);font-size:12px;margin:9px 0}.details p{font-size:12px;color:var(--muted)}.icon{width:15px;height:15px;display:inline-block;vertical-align:middle}.mobile-nav{display:none}
+*{box-sizing:border-box;scroll-margin-top:24px}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}a{color:var(--cyan);text-decoration:none}h1,h2,h3,p{margin:0}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.sidebar{position:fixed;inset:0 auto 0 0;width:var(--side);background:#131923;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:28px 18px;z-index:10}.brand{display:flex;align-items:center;gap:12px;padding:0 8px 26px;font-size:22px;font-weight:850;letter-spacing:-1.1px}.brandmark{width:37px;height:37px;border-radius:11px;background:var(--accent);color:#10151d;display:grid;place-items:center;font-size:24px;transform:rotate(-7deg);box-shadow:0 0 24px #c5fb6027}.brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:2px;font-weight:700}.nav{display:grid;gap:6px;list-style:none;padding:0;margin:0}.nav a{color:var(--muted);display:flex;gap:11px;align-items:center;padding:12px 13px;border-radius:11px;font-weight:650}.nav a:hover,.nav a.active{background:#242e37;color:var(--accent)}.nav i{font-style:normal;width:20px;text-align:center;font-size:16px}.sidefoot{margin-top:auto;padding:14px 9px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}.sidefoot b{color:var(--text)}.main{margin-left:var(--side);max-width:1600px;padding:30px clamp(20px,3vw,48px) 50px}.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:24px}.eyebrow{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:800;color:var(--muted)}h1{font-size:clamp(27px,3.1vw,40px);letter-spacing:-1.8px;line-height:1.2;margin:6px 0}.muted{color:var(--muted)}.small{font-size:12px}.pill{display:inline-flex;align-items:center;gap:6px;background:#28352b;color:var(--accent);padding:6px 10px;border:1px solid #3b5133;border-radius:100px;font-weight:700;font-size:11px;white-space:nowrap}.dot{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 15px;border-radius:10px;font-weight:750;text-align:center;min-height:42px}.btn:hover{filter:brightness(1.14)}.btn.primary{background:var(--accent);color:#182008;border-color:var(--accent)}.btn.ghost{background:transparent}.btn.danger{color:var(--danger)}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap}.notice{margin-bottom:18px;padding:12px 16px;background:#242b21;border:1px solid #506041;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:12px}.notice p{color:#d5e4c4;font-size:13px}.grid{display:grid;gap:16px}.hero-grid{grid-template-columns:1.15fr .85fr}.card{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:21px;box-shadow:var(--shadow);min-width:0}.card h2{font-size:17px;letter-spacing:-.4px}.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 95% -25%,#3c4e3c 0,transparent 59%),var(--panel);border-color:#41513d}.hero::after{content:"";position:absolute;top:-90px;right:-80px;width:240px;height:240px;border:1px solid #beff5720;border-radius:50%;box-shadow:0 0 0 24px #beff5708,0 0 0 60px #beff5708,0 0 0 96px #beff5705;pointer-events:none}.hero>*{position:relative;z-index:1}.today-content{display:flex;align-items:center;gap:22px;margin:18px 0 20px}.ring{--p:0;flex:0 0 auto;width:142px;height:142px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%),#343d35 0);display:grid;place-items:center;box-shadow:0 0 20px #b9ff5021}.ring>div{width:123px;height:123px;border-radius:50%;background:#1b2426;display:flex;flex-direction:column;justify-content:center;align-items:center}.ring strong{font-size:34px;line-height:1.1;letter-spacing:-2px}.ring small{font-size:11px;color:#a0ad9e}.big{font-size:35px;line-height:1.15;letter-spacing:-1.5px;font-weight:850}.star{color:var(--accent)}.target-rank{font-size:22px;font-weight:800;letter-spacing:-.6px;line-height:1.2;margin:7px 0 5px}.progress{height:9px;background:#303b49;border-radius:10px;overflow:hidden}.progress>span{height:100%;display:block;border-radius:10px;background:linear-gradient(90deg,#93d548,var(--accent));min-width:0;transition:width .3s}.progress.cyan>span{background:var(--cyan)}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.rankbox{display:flex;align-items:center;gap:16px;margin:14px 0 18px}.rank-symbol{width:76px;height:76px;background:#29394a;border:1px solid #567383;border-radius:22px;display:grid;place-items:center;transform:rotate(-6deg);font-size:33px;color:var(--cyan);box-shadow:inset 0 0 18px #75e0f12f;flex-shrink:0}.rankbox strong{font-size:24px;line-height:1.2;display:block;letter-spacing:-.8px}.metrics{grid-template-columns:repeat(4,1fr);margin-top:16px}.metric{padding:16px 18px}.metric .value{font-size:29px;line-height:1.3;font-weight:850;letter-spacing:-1.1px;margin-top:4px}.metric .value span{font-size:14px;color:var(--muted);letter-spacing:0}.section{margin-top:26px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.section-title h2{font-size:22px;letter-spacing:-.65px}.match-grid{grid-template-columns:1.12fr .88fr}.match-buttons{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.match-btn{border:1px solid var(--line);background:var(--panel2);padding:14px;border-radius:12px;color:var(--text);text-align:left;display:flex;gap:10px;align-items:center;min-height:65px;font-weight:750}.match-btn:hover{border-color:var(--accent)}.match-btn b{font-size:20px;display:inline-grid;place-items:center;min-width:36px;height:36px;border-radius:9px;background:#263d2b;color:var(--accent)}.match-btn.loss b{background:#482c38;color:var(--danger)}.match-btn.protect b{background:#293e4b;color:var(--cyan)}.match-btn small{display:block;font-weight:400;color:var(--muted);font-size:11px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field label,.field>span{font-size:12px;font-weight:700;color:#b5c0d1}.field input,.field select{width:100%;background:#111720;color:var(--text);border:1px solid #3a4759;border-radius:9px;min-height:42px;padding:9px 10px;min-width:0}.field input:disabled,.field select:disabled{opacity:.5}.field input[type=checkbox]{width:auto;min-height:0;accent-color:var(--accent)}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pointrow{margin:13px 0}.pointrow .row{margin-bottom:7px}.point-inputs{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-top:15px}.planner-grid{grid-template-columns:1fr 1fr}.result-strip{background:#202e2a;border:1px solid #3d503d;padding:16px;border-radius:13px;margin-top:15px}.result-strip strong{font-size:26px;line-height:1.25;letter-spacing:-.8px;color:var(--accent)}.forecast-list{display:grid;gap:9px;margin-top:14px}.forecast-list .row{padding:10px 0;border-bottom:1px solid var(--line)}.forecast-list .row:last-child{border:0}.weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:10px 0}.weekday{display:flex;align-items:center;justify-content:center;padding:9px 0;border:1px solid var(--line);border-radius:7px;background:#121923;color:var(--muted);font-size:12px;cursor:pointer}.weekday:has(input:checked){color:var(--accent);background:#2c3827;border-color:#4f653b}.weekday input{position:absolute;opacity:0;width:1px;height:1px}.weekday:focus-within{outline:2px solid var(--cyan)}.chart{height:163px;display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:stretch;margin-top:12px}.chart-col{display:grid;grid-template-rows:1fr 22px;gap:6px;text-align:center;min-width:0}.bararea{height:100%;position:relative;display:flex;align-items:flex-end;justify-content:center;background:#141b24;border-radius:9px;overflow:hidden}.bararea span{position:relative;width:52%;max-width:34px;border-radius:6px 6px 0 0;background:var(--accent);height:0;min-height:2px}.bararea span.negative{background:var(--danger)}.bararea span.zero{background:#5c697a}.bararea .barlabel{position:absolute;top:4px;left:0;right:0;font-size:11px;font-weight:750;color:var(--text);z-index:1}.chart-col small{font-size:11px;color:var(--muted);white-space:nowrap}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}th{text-align:left;color:var(--muted);font-weight:650;font-size:11px;letter-spacing:.4px;text-transform:uppercase}th,td{padding:10px 8px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{padding-left:0}td:last-child{text-align:right}.delta.pos{color:var(--accent)}.delta.neg{color:var(--danger)}.empty{padding:26px 4px;color:var(--muted);text-align:center}.history-grid{grid-template-columns:.9fr 1.1fr}.footer{margin-top:22px;color:var(--muted);font-size:11px;line-height:1.6}.footer a{color:var(--muted);text-decoration:underline}.dialog{color:var(--text);background:var(--panel);border:1px solid #455166;border-radius:20px;padding:22px;width:min(560px,calc(100% - 28px));max-height:90dvh;overflow:auto;box-shadow:0 20px 90px #0008}.dialog::backdrop{background:#06080cba;backdrop-filter:blur(4px)}.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.close{background:transparent;color:var(--muted);border:0;font-size:24px;line-height:1;padding:4px 8px}.form-section{border-top:1px solid var(--line);padding-top:13px;margin-top:14px}.form-section h3{font-size:14px;margin-bottom:9px}.dialog .actions{justify-content:flex-end;margin-top:18px}.toast{pointer-events:none;position:fixed;right:22px;bottom:20px;background:#283527;border:1px solid #63834d;color:#ecffd4;padding:13px 16px;border-radius:12px;z-index:30;box-shadow:var(--shadow);max-width:calc(100% - 44px)}.hidden,[hidden]{display:none!important}.reminder-row{display:grid;grid-template-columns:1fr 1.2fr;gap:10px;align-items:end}.warn{color:#ffcf81}.divider{height:1px;background:var(--line);margin:15px 0}.help{font-size:12px;color:var(--muted);margin-top:9px}.editlink{border:0;background:transparent;color:var(--cyan);font-weight:750;padding:3px;cursor:pointer}.details summary{cursor:pointer;color:var(--muted);font-size:12px;margin:9px 0}.details p{font-size:12px;color:var(--muted)}.icon{width:15px;height:15px;display:inline-block;vertical-align:middle}.mobile-nav{display:none}
 @media(max-width:1150px){.hero-grid,.match-grid,.history-grid{grid-template-columns:1fr 1fr}.today-content{gap:14px}.ring{width:115px;height:115px}.ring>div{width:98px;height:98px}.ring strong{font-size:29px}.metrics{grid-template-columns:repeat(2,1fr)}.card{padding:17px}.big{font-size:28px}.target-rank{font-size:19px}.point-inputs{grid-template-columns:1fr 1fr}.point-inputs button{grid-column:1/-1}}
 @media(max-width:850px){:root{--side:0px}.sidebar{display:none}.main{padding:79px 16px 28px}.mobile-nav{display:flex;position:fixed;top:0;left:0;right:0;z-index:12;align-items:center;justify-content:space-between;gap:5px;padding:12px 15px;background:#131923ed;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.mobile-nav .brand{font-size:19px;padding:0;gap:8px}.mobile-nav .brandmark{width:30px;height:30px;font-size:20px}.mobile-links{display:flex;gap:5px}.mobile-links a{padding:7px;color:var(--muted);font-size:12px;font-weight:700}.mobile-links a:hover{color:var(--accent)}.topbar{align-items:center;margin-bottom:18px}.topbar .btn{padding:9px 12px}.hero-grid,.match-grid,.history-grid,.planner-grid{grid-template-columns:1fr}.today-content{gap:20px}.ring{width:130px;height:130px}.ring>div{width:112px;height:112px}.point-inputs{grid-template-columns:1fr 1fr auto}.point-inputs button{grid-column:auto}.section{margin-top:24px}*{scroll-margin-top:75px}}
 @media(max-width:430px){.main{padding-left:12px;padding-right:12px}.mobile-links{gap:0}.mobile-links a{font-size:11px;padding:6px}.brand small{display:none}.card{padding:15px}.topbar .eyebrow{font-size:10px}.topbar{gap:7px}.topbar h1{font-size:27px}.topbar .btn{font-size:12px;white-space:nowrap}.notice{align-items:flex-start;flex-direction:column}.point-inputs{grid-template-columns:1fr 1fr}.point-inputs button{grid-column:1/-1}.metric{padding:14px}.metric .value{font-size:25px}.match-btn{padding:10px;gap:7px}.today-content{gap:14px}.rankbox strong{font-size:22px}.dialog{padding:17px}.chart{gap:5px}.chart-col small{font-size:10px}.reminder-row{grid-template-columns:1fr}.section-title h2{font-size:19px}}
+.safety{margin-bottom:16px;background:linear-gradient(120deg,#202a38,#19222e);padding:18px 21px}
+.safety-top,.safety-rule,.session-head,.pause-head,.timepair{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.safety-top{flex-wrap:wrap}.safety-top p{margin-top:3px}.safety-tools{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.safety-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0 8px}
+.safety-rule{background:#141b26;padding:12px;border-radius:10px;font-size:13px}.safety-rule b{color:#ffce84;white-space:nowrap}
+.switch{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:650}
+.switch input{appearance:none;margin:0;width:38px;height:22px;border-radius:20px;background:#445168;padding:3px;cursor:pointer}
+.switch input:checked{background:var(--accent)}.switch input:before{display:block;content:"";background:#10151d;width:16px;height:16px;border-radius:50%}.switch input:checked:before{transform:translateX(16px)}
+.session-head{margin-top:14px;flex-wrap:wrap;gap:6px}.session-strip{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.session-strip span{font-size:12px;line-height:26px;width:26px;text-align:center;border-radius:7px;font-weight:800}
+.session-strip .won{background:#2c402e;color:#c6f789}.session-strip .lost{background:#422938;color:#ff9da6}
+.session-strip .safeLoss{border:1px solid #72c8df;line-height:24px}
+.pause-note{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:13px 15px;border:1px solid #70563c;background:#302820;border-radius:13px;gap:10px;margin:0 0 14px;color:#ffdb9e}
+.pause-note p{font-size:12px;color:#e4cdb5;margin-top:3px}.pause-note.running{border-color:#416165;background:#172b32;color:#9eecfa}.pause-note.running p{color:#bfd5e3}
+.pause-note .btn{min-height:37px;font-size:13px;padding:7px 11px}
+#pauseModal{width:min(440px,calc(100% - 24px));padding:25px;background:radial-gradient(ellipse farthest-side at 0 0,#39302a,transparent 78%),#19202c;border-color:#4d4c4a}
+.pause-mark{display:inline-flex;width:38px;height:38px;background:#ffc87c;color:#352515;align-items:center;justify-content:center;gap:4px;border-radius:12px}
+.pause-mark:before,.pause-mark:after{content:"";background:currentColor;width:4px;height:16px;border-radius:2px}
+.pause-head .eyebrow{color:#ffd198;margin-right:auto}
+#pauseModal h2{margin:18px 0 6px;font-size:26px;line-height:1.2;letter-spacing:-.9px}
+#pauseReason{font-size:14px;color:#ccd3dd}.pause-detail{margin-top:18px;padding:15px;background:#111822;border-radius:14px;border:1px solid var(--line)}
+.timepair{align-items:flex-start}.timepair strong{display:block;color:#ffd28c;font-size:26px;line-height:1.35;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.timepair>div:last-child{text-align:right}.pause-detail .divider{margin:13px 0}.pause-detail .session-strip{margin-top:8px}
+#pauseModal .actions{display:grid;grid-template-columns:1fr;gap:8px}#pauseModal .actions .btn{min-height:45px}
+#pauseModal .muted,.safety .muted{color:#b3bfd0}#pauseModal .help{color:#b9c4d3;margin-top:14px}
+#pauseClock,#pauseCountdown{font-variant-numeric:tabular-nums}
+@media(max-width:1050px){.safety-rules{grid-template-columns:1fr;gap:6px}.safety-rule{padding:9px 12px}}
+@media(max-width:450px){#pauseModal{padding:19px}.pause-note{align-items:stretch}.pause-note .btn{flex:1}.timepair strong{font-size:23px}.session-strip span{width:24px;line-height:24px}.session-strip .safeLoss{line-height:22px}}
+#nightDialog{width:min(462px,calc(100% - 24px));background:radial-gradient(ellipse at top left,#2a3455 0,transparent 57%),#19202c;padding:23px;border-color:#485674}
+.night-top{display:flex;align-items:center;gap:12px}.night-top .eyebrow{color:#c2d2ff;flex:1}
+.moon{display:grid;place-items:center;flex-shrink:0;height:38px;width:38px;background:#bdceff;border-radius:12px}
+.moon:after{content:"";display:block;width:20px;height:20px;border-radius:50%;box-shadow:-6px 4px 0 #213259;transform:translate(4px,-3px)}
+#nightTitle{font-size:25px;line-height:1.22;letter-spacing:-.7px;margin:18px 0 8px}
+#nightWhy{color:#d6dded}.night-report{background:#111924;border:1px solid #39475d;border-radius:14px;margin:17px 0 13px;padding:15px}
+.night-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 13px}
+.night-stats b{display:block;font-size:23px;line-height:1.28;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.night-stats div:last-child{color:#bdd0ff}.night-stats small,#nightDialog .muted{color:#b0bdd3}
+.night-report .row{flex-wrap:wrap;font-size:13px;gap:3px 12px;margin-top:7px}.night-report .row b{text-align:right;margin-left:auto}
+#nightDialog .actions{display:grid;grid-template-columns:1fr;gap:8px}
+#nightDialog .btn{min-height:45px}.night-track{height:6px;background:#344159;border-radius:10px;overflow:hidden}
+#nightBar{height:100%;background:#adbefc;display:block;border-radius:10px}
+#nightRank{color:var(--accent)}#nightMessage{font-size:13px;color:#d6dded}
+#nightEstimate{margin-top:10px;line-height:1.5}
+#nightStrip{background:#202d46;color:#d5e1ff;border:1px solid #43577a;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-radius:12px;padding:14px 16px;margin:0 0 14px}
+#nightStrip p{font-size:12px;color:#becce6;margin-top:3px}#nightStrip .btn{min-height:36px;padding:7px 12px}
+#nightTime{color:#c0d0ff}
+@media(max-width:410px){#nightDialog{padding:17px}.night-report{padding:12px}.night-stats b{font-size:20px}#nightTitle{font-size:22px}.night-stats small{font-size:11px}}
+
+#goalDialog{width:min(444px,calc(100% - 24px));padding:23px;border-color:#4a6041;background:radial-gradient(ellipse at top left,#2d4134,transparent 57%),#19202c}
+#goalDialog .eyebrow,.goal-plus{color:var(--accent)}
+.goal-emblem{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--accent);color:#1a2910;font-size:25px;line-height:1}
+#goalTitle{font-size:26px;letter-spacing:-.7px;line-height:1.2;margin:18px 0 7px}
+#goalAdvice{color:#d2dfda;line-height:1.55}
+.goal-report{background:#111923;border:1px solid #34473b;border-radius:14px;padding:16px;margin:16px 0}
+.goal-report .row{flex-wrap:wrap;gap:3px 12px;font-size:13px}
+.goal-report .row b{margin-left:auto;text-align:right}
+.goal-report .row+.row{margin-top:8px}
+.goal-total{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-bottom:11px}
+.goal-plus{font-size:28px;font-weight:850;letter-spacing:-1px;line-height:1.25}
+#goalDialog .progress{margin-bottom:15px;height:7px}
+#goalDialog .actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:17px}
+#goalDialog .btn{min-height:45px}
+#goalDialog .muted{color:#b5c3cf}
+@media(max-width:420px){#goalDialog{padding:18px}.goal-report{padding:13px}#goalTitle{font-size:23px}}
 </style>
 </head>
 <body>
 <aside class="sidebar">
 <div class="brand"><span class="brandmark">✦</span><div>RankSprint<small>RANK TRACKER</small></div></div>
 <nav class="nav"><a href="#dashboard" class="active"><i>◈</i> Dashboard</a><a href="#catat"><i>⊕</i> Catat rank</a><a href="#planner"><i>↗</i> Season planner</a><a href="#riwayat"><i>▤</i> Riwayat</a><a href="#pengingat"><i>◷</i> Pengingat</a></nav>
-<div class="sidefoot"><b>Season 43</b><br>Tracker rank personal<br><br>Data tersimpan di perangkat ini.</div>
+<div class="sidefoot"><b>Season 43</b><br>Tracker rank personal · v1.3<br><br>Data tersimpan di perangkat ini.</div>
 </aside>
 <header class="mobile-nav"><div class="brand"><span class="brandmark">✦</span>RankSprint</div><nav class="mobile-links"><a href="#catat">Catat</a><a href="#planner">Plan</a><a href="#riwayat">Log</a><a href="#pengingat">Ingat</a></nav></header>
 <main class="main" id="dashboard">
@@ -46,6 +110,11 @@
 </div>
 <section class="section" id="catat">
 <div class="section-title"><h2>Catat hasil push</h2><button class="btn ghost" id="undo">↶ Undo terakhir</button></div>
+<div id="nightStrip" hidden><div><b id="nightHeadline"></b><p id="nightCaption"></p></div><button id="nightDetails" class="btn">Lihat saran</button></div>
+<div id="pauseNote" class="pause-note" hidden>
+  <div><b id="pauseSummary"></b><p id="pauseCountdown"></p></div>
+  <button class="btn" id="pauseAction"></button>
+</div>
 <div class="grid match-grid">
 <div class="card"><div class="card-head"><h2>Hasil pertandingan</h2><span class="muted small" id="todayMatches">0 match hari ini</span></div>
 <div class="match-buttons">
@@ -53,7 +122,7 @@
 <button class="match-btn loss" data-match="loss"><b>−1</b><span>Kalah<small>Star berkurang</small></span></button>
 <button class="match-btn" data-match="bonus"><b>+2</b><span>Menang bonus<small>Star raising aktif</small></span></button>
 <button class="match-btn protect" data-match="protect"><b>0</b><span>Kalah terlindungi<small>Protection / kartu aktif</small></span></button>
-</div><p class="help">Pilih hasil sesuai yang benar-benar muncul di game. Pada batas divisi, kalkulator menampilkan divisi berikutnya 0 ★. Bila hasil promosi, placement, atau demosi berbeda di game, gunakan Koreksi rank.</p><div class="divider"></div><button class="btn ghost" id="manualLog">✎ Catat rank aktual</button>
+</div><div class="session-head" id="sessionHead" hidden><span id="sessionLabel" class="muted small"></span><div class="session-strip" id="sessionMatches"></div></div><p class="help">Pilih hasil sesuai yang benar-benar muncul di game. Pada batas divisi, kalkulator menampilkan divisi berikutnya 0 ★. Bila hasil promosi, placement, atau demosi berbeda di game, gunakan Koreksi rank.</p><div class="divider"></div><button class="btn ghost" id="manualLog">✎ Catat rank aktual</button>
 </div>
 <div class="card"><div class="card-head"><h2>Bonus & proteksi</h2><span class="muted small" id="pointTier">Mythic</span></div>
 <div class="pointrow"><div class="row small"><b>Star raising point</b><span class="muted" id="raiseValue">Tidak berlaku</span></div><div class="progress"><span id="raiseBar"></span></div></div>
@@ -76,10 +145,98 @@
 <section class="section" id="riwayat"><div class="section-title"><h2>Riwayat progres</h2><div class="actions"><button class="btn ghost" id="exportData">Ekspor</button><button class="btn ghost" id="importData">Impor</button></div></div><input type="file" id="importFile" accept=".json,application/json" hidden>
 <div class="grid history-grid"><div class="card"><div class="card-head"><h2>7 hari terakhir</h2><span class="muted small">Net ★</span></div><div class="chart" id="chart"></div><p class="help">Batang hijau = bertambah, merah = berkurang. Hari tanpa pencatatan ditampilkan 0.</p><div class="divider"></div><div class="row small"><span class="muted">Hari target tercapai</span><b id="completedDays">0 hari tercatat</b></div></div>
 <div class="card"><div class="card-head"><h2>Aktivitas terakhir</h2><span class="muted small" id="activityCount">0 catatan</span></div><div class="table-scroll"><table><thead><tr><th>Waktu</th><th>Hasil</th><th>Rank</th><th>Net</th></tr></thead><tbody id="activityBody"></tbody></table></div><div id="emptyLog" class="empty">Belum ada catatan. Mulai dari hasil match pertama kamu.</div><button class="btn ghost" id="showAll" style="margin-top:12px" hidden>Lihat semua catatan</button></div></div></section>
-<section class="section" id="pengingat"><div class="section-title"><h2>Pengingat & data</h2></div><div class="grid planner-grid"><div class="card"><h2>Jadwalkan pengingat</h2><p class="small muted" style="margin:6px 0 12px">Tambahkan pengingat push rank ke aplikasi kalender HP atau komputer. Pengingat berulang sesuai hari aktif, hingga deadline.</p><form id="reminderForm" class="reminder-row"><div class="field"><label for="reminderTime">Jam pengingat (waktu lokal)</label><input id="reminderTime" type="time" required></div><button type="submit" class="btn primary">Unduh kalender (.ics)</button></form><p class="help">Buka file .ics dan impor ke kalender. Aktifkan notifikasi kalender. Pengingat offline ini tidak bergantung pada tab RankSprint.</p></div>
+<section class="section" id="pengingat"><div class="section-title"><h2>Pengingat & data</h2></div><div class="card safety">
+  <div class="safety-top">
+    <div><h2>Target harian tercapai</h2><p class="muted small">Saran berhenti untuk mempertahankan bintang hari ini.</p></div>
+    <div class="safety-tools"><button class="editlink" id="tryGoal">Coba pengingat target</button>
+      <label class="switch"><input type="checkbox" id="goalEnabled" role="switch" aria-label="Pengingat target harian tercapai"><span id="goalStatus">Aktif</span></label></div>
+  </div>
+  <p class="help">Pop-up muncul sekali sehari ketika catatan terbaru mencapai atau melewati target. Kamu tetap bisa mencatat match setelah menutupnya.</p>
+</div>
+<div class="card safety">
+  <div class="safety-top">
+    <div><h2>Pengingat akhir hari</h2><p class="muted small">Pukul 22.00–00.00 sesuai jam perangkat.</p></div>
+    <div class="safety-tools"><button class="editlink" id="tryNight">Coba contoh malam</button><label class="switch"><input type="checkbox" role="switch" id="nightEnabled" aria-label="Pengingat akhir hari"><span id="nightState">Aktif</span></label></div>
+  </div>
+  <div class="divider"></div>
+  <p>Kalau peluang mencapai target tinggal 40% atau kurang, RankSprint menyarankan kamu berhenti. Pop-up otomatis muncul maksimal sekali per malam.</p>
+  <p class="help" id="nightParams"></p>
+  <details class="details"><summary>Bagaimana peluang dihitung?</summary>
+  <p>Perkiraan memakai win rate dan durasi di bagian Estimasi match, ditambah 2 menit per match untuk antrean dan draft. Waktu jeda yang sedang berjalan ikut dikurangi. Setiap match dianggap independen dengan win rate yang sama. Semua urutan menang dan kalah yang sempat mencapai target ikut dihitung.</p>
+  <p style="margin-top:8px">Saldo raising atau proteksi yang kamu catat penuh diasumsikan berlaku sekali pada kemenangan atau kekalahan berikutnya. Isi saldo sesuai game. Tambahan point mendatang, kartu, placement dan variasi durasi tidak diprediksi. Hasilnya simulasi, bukan jaminan.</p>
+  <p style="margin-top:8px">Pengingat otomatis perlu setidaknya satu match hari ini dan aktivitas dalam 60 menit terakhir. Saat kamu memilih Abaikan, pop-up malam berhenti sampai hari berganti. Pengingat lose streak tetap bisa aktif terpisah.</p>
+  </details>
+  <a class="editlink small" href="#forecastForm">Atur win rate dan durasi ↗</a>
+</div>
+<div class="card safety">
+  <div class="safety-top">
+    <div><h2>Pengingat jeda</h2><p class="muted small">Beri jeda sebelum memutuskan untuk main lagi.</p></div>
+    <div class="safety-tools"><button class="editlink" id="previewPause">Coba peringatan</button>
+      <label class="switch"><input type="checkbox" role="switch" id="enablePause" aria-label="Pengingat jeda"><span id="pauseStatus">Aktif</span></label></div>
+  </div>
+  <div class="safety-rules">
+    <div class="safety-rule"><span>2 kali kalah beruntun</span><b>10 menit</b></div>
+    <div class="safety-rule"><span>3 beruntun atau 4 kalah dari 5</span><b>30 menit</b></div>
+    <div class="safety-rule"><span>4+ kali kalah beruntun</span><b>60 menit</b></div>
+  </div>
+  <p class="muted small">Dua kekalahan memunculkan saran di atas tombol match. Peringatan 30 dan 60 menit muncul sebagai pop-up yang bisa diabaikan.</p>
+  <details class="details"><summary>Kapan sesi dihitung ulang?</summary>
+    <p>Sesi baru dimulai setelah timer selesai atau ada jarak minimal 60 menit antarpencatatan match. Kalah terlindungi tetap dihitung kalah, menang bonus dihitung satu kemenangan. Koreksi rank tidak memengaruhi pola. Setelah diabaikan, pop-up yang sama baru bisa muncul lagi setelah dua kemenangan berturut-turut atau sesi baru. Durasi ini saran praktis untuk mengatur jeda bermain.</p>
+  </details>
+</div>
+<div class="grid planner-grid"><div class="card"><h2>Jadwalkan pengingat</h2><p class="small muted" style="margin:6px 0 12px">Tambahkan pengingat push rank ke aplikasi kalender HP atau komputer. Pengingat berulang sesuai hari aktif, hingga deadline.</p><form id="reminderForm" class="reminder-row"><div class="field"><label for="reminderTime">Jam pengingat (waktu lokal)</label><input id="reminderTime" type="time" required></div><button type="submit" class="btn primary">Unduh kalender (.ics)</button></form><p class="help">Buka file .ics dan impor ke kalender. Aktifkan notifikasi kalender. Pengingat offline ini tidak bergantung pada tab RankSprint.</p></div>
 <div class="card"><h2>Data kamu, di perangkat kamu</h2><p class="muted small" style="margin:6px 0 13px">Tanpa login atau server. Backup JSON untuk memindahkan data antar perangkat. Saat season berganti, ekspor dulu lalu mulai ulang.</p><div class="actions"><button class="btn" id="backupData">Backup JSON</button><button class="btn danger" id="resetData">Reset rencana</button></div><p class="help">Data tersimpan melalui localStorage pada browser dan alamat situs ini. Mode privat atau penghapusan data browser dapat menghapus progres.</p></div></div></section>
-<footer class="footer">RankSprint adalah tracker independen, bukan aplikasi resmi atau terhubung ke Mobile Legends: Bang Bang. Kalkulasi didasarkan pada ladder bintang dan point yang dapat berbeda menurut pembaruan game. Batas point default: <a href="https://mlbbdex.com/id/ranks" target="_blank" rel="noopener">referensi rank</a>. Deadline awal 15 Mar 2027 (asumsi reset sekitar 16 Mar) belum resmi; ubah sesuai countdown game. <a href="https://kitakuji.id/blog/reset-season-ml-berapa-hari-lagi/" target="_blank" rel="noopener">Info season</a>.</footer>
+<footer class="footer">RankSprint v1.3 adalah tracker independen, bukan aplikasi resmi atau terhubung ke Mobile Legends: Bang Bang. Kalkulasi didasarkan pada ladder bintang dan point yang dapat berbeda menurut pembaruan game. Batas point default: <a href="https://mlbbdex.com/id/ranks" target="_blank" rel="noopener">referensi rank</a>. Deadline awal 15 Mar 2027 (asumsi reset sekitar 16 Mar) belum resmi; ubah sesuai countdown game. <a href="https://kitakuji.id/blog/reset-season-ml-berapa-hari-lagi/" target="_blank" rel="noopener">Info season</a>.</footer>
 </main>
+<dialog class="dialog" id="goalDialog" aria-labelledby="goalTitle" aria-describedby="goalAdvice">
+  <div class="night-top"><span class="goal-emblem" aria-hidden="true">★</span><span class="eyebrow" id="goalKind">Target harian</span><button class="close" id="goalDismiss" type="button" aria-label="Tutup pengingat target">×</button></div>
+  <h2 id="goalTitle">Target hari ini tercapai!</h2>
+  <p id="goalAdvice">Cukup main sampai di sini, yuk. Kalau berhenti sekarang, kamu bisa mempertahankan bintang yang sudah kamu dapat hari ini.</p>
+  <div class="goal-report">
+    <div class="goal-total"><strong id="goalEarned" class="goal-plus"></strong><span class="muted" id="goalPlanned"></span></div>
+    <div class="progress"><span style="width:100%"></span></div>
+    <div class="row"><span class="muted">Awal hari</span><b id="goalBegin"></b></div>
+    <div class="row"><span class="muted">Target minimal</span><b id="goalMinimum"></b></div>
+    <div class="row"><span class="muted">Rank sekarang</span><b class="star" id="goalActual"></b></div>
+  </div>
+  <p class="muted small" id="goalHint"></p>
+  <div class="actions">
+    <button class="btn primary" id="goalFinish" autofocus>Cukup hari ini</button>
+    <button class="btn ghost" id="goalContinue">Abaikan &amp; lanjut main</button>
+  </div>
+</dialog>
+<dialog class="dialog" id="nightDialog" aria-labelledby="nightTitle" aria-describedby="nightWhy">
+  <div class="night-top"><span class="moon" aria-hidden="true"></span><span class="eyebrow" id="nightKind">Pengingat akhir hari</span><button type="button" id="nightX" aria-label="Tutup pengingat akhir hari" class="close">×</button></div>
+  <h2 id="nightTitle">Cukup sampai di sini, yuk.</h2>
+  <p id="nightWhy"></p>
+  <div class="night-report">
+    <div class="night-stats">
+      <div><small>Sisa waktu</small><b id="nightTime"></b></div>
+      <div><small>Masih muat</small><b id="nightSlots"></b></div>
+      <div><small>Peluang target</small><b id="nightChance"></b></div>
+    </div>
+    <div class="night-track"><span id="nightBar"></span></div>
+    <div class="row" style="margin-top:14px"><span class="muted">Rank sekarang</span><b id="nightRank"></b></div>
+    <div class="row"><span class="muted">Target awal</span><b id="nightGoal"></b></div>
+    <div class="row"><span class="muted">Progres hari ini</span><b id="nightNet"></b></div>
+  </div>
+  <p id="nightMessage"></p>
+  <p class="muted small" id="nightEstimate"></p>
+  <div class="actions"><button class="btn primary" id="nightStop">Cukup hari ini</button><button class="btn ghost" id="nightIgnore">Abaikan &amp; lanjut main</button></div>
+</dialog>
+<dialog id="pauseModal" class="dialog" aria-labelledby="pauseTitle" aria-describedby="pauseReason">
+  <div class="pause-head"><span class="pause-mark" aria-hidden="true"></span><span class="eyebrow" id="pauseLabel">Pengingat jeda</span><button class="close" type="button" aria-label="Tutup peringatan" data-close="pauseModal">×</button></div>
+  <h2 id="pauseTitle">Jeda dulu, yuk.</h2>
+  <p id="pauseReason"></p>
+  <div class="pause-detail">
+    <div class="timepair"><div><span class="muted small">Saran jeda</span><strong id="pauseDuration"></strong></div><div><span class="muted small">Paling cepat main lagi</span><strong id="pauseClock"></strong><span class="muted small" id="pauseDay"></span></div></div>
+    <div class="divider"></div>
+    <div class="row"><span class="muted small" id="recentLabel"></span><b id="recentDelta"></b></div>
+    <div class="session-strip" id="recentMatches"></div>
+  </div>
+  <p class="help" id="pauseHint"></p>
+  <div class="actions"><button class="btn primary" id="acceptPause">Mulai jeda</button><button class="btn ghost" id="skipPause" data-close="pauseModal">Abaikan & lanjut main</button></div>
+</dialog>
 <dialog class="dialog" id="planDialog"><form id="planForm"><div class="dialog-head"><h2>Atur rencana push</h2><button class="close" type="button" data-close="planDialog" aria-label="Tutup">×</button></div><p class="muted small" id="planDialogHelp">Tentukan rank awal, target dan deadline kamu.</p>
 <div class="form-section"><h3>Rank awal</h3><div class="fields"><div class="field"><label for="startTier">Tier / divisi</label><select id="startTier"></select></div><div class="field"><label for="startStars">Bintang aktual</label><input type="number" id="startStars" min="0" step="1" required></div><div class="field"><label for="startDate">Mulai tanggal</label><input type="date" id="startDate" required></div><div class="field"><label for="goalTier">Target tier / divisi</label><select id="goalTier"></select></div><div class="field"><label for="goalStars">Bintang target</label><input id="goalStars" type="number" min="0" max="10000" step="1" required></div></div><p class="help" id="goalPreview"></p></div>
 <div class="form-section"><h3>Strategi target</h3><div class="fields"><div class="field"><label for="deadline">Deadline (termasuk tanggal ini)</label><input id="deadline" type="date" required></div><div class="field"><label for="targetMode">Mode pace</label><select id="targetMode"><option value="manual">Minimal manual</option><option value="auto">Optimal otomatis</option></select></div><div class="field"><label for="minStars">Minimal net ★ per hari</label><input id="minStars" type="number" min="1" max="10000" required step="1"></div><div class="field"><label for="seasonName">Nama season</label><input id="seasonName" maxlength="32" required></div></div><p class="help">Hari aktif push rank (hari kosong dihitung sebagai istirahat).</p><div class="weekdays" id="weekdayInputs"></div><p class="help">Mode otomatis menghitung kebutuhan dari rank awal hari dibagi sisa hari aktif dan dibulatkan ke atas. Mode manual tetap mengikuti minimal pilihanmu.</p></div>
@@ -119,7 +276,7 @@ if(!Array.isArray(s.logs)||s.logs.length>100000||!s.logs.every(l=>l&&typeof l.id
 try{const raw=localStorage.getItem(KEY);if(raw){let parsed=JSON.parse(raw);if(validate(parsed))state=parsed;else throw Error("invalid")}}catch(e){storageOkay=false}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOkay=true}catch(e){storageOkay=false;toast("Penyimpanan browser gagal. Backup JSON agar progres tidak hilang.")}}
 let toastTimer;function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),4500)}
-const ordered=()=>[...state.logs].sort((a,b)=>a.date.localeCompare(b.date)||a.time-b.time||a.id.localeCompare(b.id));
+const ordered=()=>[...state.logs].sort((a,b)=>a.date.localeCompare(b.date)||a.time-b.time);
 function records(){let pos=state.plan.start;return ordered().map(l=>{const before=pos;pos=l.type==="correction"?l.pos:Math.min(MAX,Math.max(0,pos+({win:1,loss:-1,bonus:2,protect:0}[l.type])));return {...l,before,pos,delta:pos-before}})}
 function positionBefore(day,recs){let pos=state.plan.start;for(const l of recs){if(l.date>=day)break;pos=l.pos}return pos}
 function positionAt(day,recs){let pos=state.plan.start;for(const l of recs){if(l.date>day)break;pos=l.pos}return pos}
@@ -131,19 +288,19 @@ function width(id,p){$(id).style.width=Math.max(0,Math.min(100,p||0))+"%"}
 function finish(from,gap,pace){if(gap<=0)return from;if(!pace)return null;let n=Math.ceil(gap/pace),d=from;for(let i=0;i<36600;i++,d=addDay(d,1)){if(active(d,state.plan.days)&&!--n)return d}return null}
 function estimate(start,target){const f=state.forecast,wr=f.wr/100;let pos=start,matches=0;while(pos<target){const r=rank(pos),th=state.thresholds[r.tier],boundary=pos>=MYTH?target:Math.min(target,...DIVS.filter(d=>d.tier===r.tier).map(d=>d.base+d.max).slice(-1));const bonus=th.raise?Math.min(wr,f.raise/th.raise):0,protect=Math.min(1-wr,f.protect/th.protect),net=2*wr-1+bonus+protect;if(net<=0)return Infinity;matches+=(boundary-pos)/net;pos=boundary}return Math.ceil(matches-1e-9)}
 function normPoints(pos,reset=false){const t=state.thresholds[rank(pos).tier];if(reset)state.points={raise:0,protect:0};state.points.raise=Math.min(t.raise,state.points.raise);state.points.protect=Math.min(t.protect,state.points.protect)}
-function render(){const today=dateKey(),p=state.plan,recs=records(),cur=positionAt(today,recs),r=rank(cur),d=daily(today,recs),gap=Math.max(0,p.goal-cur),days=activeCount(today,p.deadline,p.days),opt=days?Math.ceil(gap/days):0,planGap=p.goal-p.start,seasonPct=planGap===0?100:Math.max(0,Math.min(100,Math.round((cur-p.start)/planGap*100)));const plannedToday=d.quota>0&&d.net>=d.quota,goalDone=cur>=p.goal;const todayLogs=recs.filter(l=>l.date===today),matchLogs=recs.filter(l=>l.type!=="correction"),wins=matchLogs.filter(l=>l.type==="win"||l.type==="bonus").length;
-text("dateLabel",p.season+"  /  "+fmt(today,{weekday:"long",day:"numeric",month:"long",year:"numeric"}));text("greeting",goalDone?"Target season tercapai. Selamat!":d.isActive?"Satu hari, satu langkah lebih dekat.":"Hari ini bukan jadwal push aktif.");$("demoNotice").hidden=!state.demo;
+function render(){const today=dateKey(),p=state.plan,recs=records(),cur=positionAt(today,recs),r=rank(cur),d=daily(today,recs),gap=Math.max(0,p.goal-cur),days=activeCount(nightStopped()?addDay(today,1):today,p.deadline,p.days),opt=days?Math.ceil(gap/days):0,planGap=p.goal-p.start,seasonPct=planGap===0?100:Math.max(0,Math.min(100,Math.round((cur-p.start)/planGap*100)));const plannedToday=d.quota>0&&d.net>=d.quota,goalDone=cur>=p.goal;const todayLogs=recs.filter(l=>l.date===today),matchLogs=recs.filter(l=>l.type!=="correction"),wins=matchLogs.filter(l=>l.type==="win"||l.type==="bonus").length;
+text("dateLabel",p.season+"  /  "+fmt(today,{weekday:"long",day:"numeric",month:"long",year:"numeric"}));text("greeting",nightStopped()?"Progres tersimpan. Selamat istirahat!":goalDone?"Target season tercapai. Selamat!":d.isActive?"Satu hari, satu langkah lebih dekat.":"Hari ini bukan jadwal push aktif.");$("demoNotice").hidden=!state.demo;
 text("dailyNet",(d.net>0?"+":"")+d.net+" / "+d.quota);text("todayTarget",d.isActive?rankText(d.goal):"Hari istirahat");text("todayStart",rankText(d.begin));text("dailyRemaining",goalDone?"Target season tercapai!":!d.isActive?"Tidak ada target aktif":plannedToday?"Target hari ini tercapai!":fmtNum(d.remaining)+" bintang lagi");let status=goalDone?"Season selesai":!d.isActive?(today>p.deadline?"Deadline lewat":"Hari istirahat"):plannedToday?"Tercapai":"Dalam proses";$("dailyStatus").textContent=status;let pct=d.quota?100*d.net/d.quota:goalDone?100:0;$("dailyRing").style.setProperty("--p",Math.max(0,Math.min(100,pct)));width("dailyBar",pct);text("dailyHelp",d.isActive?"Target berdasarkan rank awal hari. Menang dan kalah dihitung sebagai net bintang.":"Kamu tetap dapat mencatat match di luar jadwal.");
 text("currentRank",r.name);text("currentStars",fmtNum(r.stars)+" ★");text("seasonTarget",rankText(p.goal));width("seasonBar",seasonPct);text("seasonProgress",seasonPct+"% perjalanan");text("seasonGap",fmtNum(gap)+" bintang lagi");
-text("daysLeft",days);text("deadlineLabel","Hingga "+fmt(p.deadline,{day:"numeric",month:"short",year:"numeric"}));$("optimalPace").textContent=gap===0?"0 ★/hari":days?opt+" ★/hari":"—";let fday=null;if(goalDone)fday=today;else if(p.mode==="manual"){let remainingAfterToday=gap;if(d.isActive)remainingAfterToday=Math.max(0,gap-d.remaining);fday=remainingAfterToday===0&&d.isActive?today:finish(addDay(today,1),remainingAfterToday,p.min)}else if(days){let todayNetQuota=d.isActive?d.remaining:0;let rem=Math.max(0,gap-todayNetQuota);let nextDays=activeCount(addDay(today,1),p.deadline,p.days);fday=rem===0?today:nextDays?finish(addDay(today,1),rem,Math.ceil(rem/nextDays)):null}
+text("daysLeft",days);text("deadlineLabel","Hingga "+fmt(p.deadline,{day:"numeric",month:"short",year:"numeric"}));$("optimalPace").textContent=gap===0?"0 ★/hari":days?opt+" ★/hari":"—";let fday=null;if(goalDone)fday=today;else if(!days)fday=null;else if(p.mode==="manual"){let remainingAfterToday=gap;if(d.isActive&&!nightStopped())remainingAfterToday=Math.max(0,gap-d.remaining);fday=remainingAfterToday===0&&d.isActive?today:finish(addDay(today,1),remainingAfterToday,p.min)}else if(days){let todayNetQuota=d.isActive&&!nightStopped()?d.remaining:0;let rem=Math.max(0,gap-todayNetQuota);let nextDays=activeCount(addDay(today,1),p.deadline,p.days);fday=rem===0?today:nextDays?finish(addDay(today,1),rem,Math.ceil(rem/nextDays)):null}
 text("finishDate",fday?fmt(fday):"—");text("finishCaption",goalDone?"Target sudah tercapai":fday?(fday<=p.deadline?"Dalam deadline":"Melewati deadline"):"Perpanjang deadline atau ubah pace");text("realWR",matchLogs.length?Math.round(100*wins/matchLogs.length)+"%":"—");text("matchCount",matchLogs.length?wins+" W · "+(matchLogs.length-wins)+" L":"Belum ada match");text("todayMatches",todayLogs.filter(l=>l.type!=="correction").length+" match hari ini");$("undo").disabled=state.logs.length===0;
 const th=state.thresholds[r.tier];text("pointTier",r.tier);text("raiseValue",th.raise?fmtNum(state.points.raise)+" / "+fmtNum(th.raise):"Tidak berlaku");text("protectValue",fmtNum(state.points.protect)+" / "+fmtNum(th.protect));width("raiseBar",th.raise?state.points.raise/th.raise*100:0);width("protectBar",state.points.protect/th.protect*100);$("raisingInput").disabled=!th.raise;$("raisingInput").max=th.raise;$("protectInput").max=th.protect;$("raisingInput").value=state.points.raise;$("protectInput").value=state.points.protect;document.querySelector('[data-match="bonus"]').disabled=r.tier==="Mythic";text("pointHint",(!th.raise?"Raising tidak tersedia di Mythic+. ":"")+(th.raise&&state.points.raise>=th.raise?"Raising penuh: periksa bonus pada game. ":"")+(state.points.protect>=th.protect?"Protection penuh: cek pemakaian saat kalah. ":"")+"Isi saldo point aktual sesuai game.");
 text("planStartRank",rankText(p.start));text("planGoalRank",rankText(p.goal));text("totalGap",fmtNum(planGap)+" ★");text("planMode",p.mode==="auto"?"Optimal otomatis":"Manual, "+p.min+" ★/hari");text("activeDays",p.days.length===7?"Setiap hari":[...p.days].sort((a,b)=>a-b).map(n=>DAYS[n]).join(", "));text("recommendation",gap===0?"Target tercapai":days?opt+" ★ / hari":"Deadline habis");text("paceText",gap===0?"Kamu sudah mencapai rank target.":!days?"Pilih deadline baru atau hari aktif tambahan.":p.mode==="manual"&&fday&&fday>p.deadline?"Pace manual saat ini belum cukup. Pertimbangkan rekomendasi di atas.":"Pace ini dihitung ulang dari rank aktual dan hari aktif tersisa.");
-$("wrInput").value=state.forecast.wr;$("durationInput").value=state.forecast.duration;$("raiseAvg").value=state.forecast.raise;$("protectAvg").value=state.forecast.protect;let m=estimate(cur,Math.min(MAX,cur+(d.isActive?Math.min(gap,d.remaining):0))),seasonM=estimate(cur,p.goal);text("estMatches",Number.isFinite(m)?fmtNum(m)+" match":"Tidak konvergen");text("estTime",Number.isFinite(m)?(m===0?"Tidak ada sisa target harian":"~ "+fmtNum(Math.round(m*state.forecast.duration/60*10)/10)+" jam bermain"):"Asumsi net bintang ≤ 0. Ubah WR atau point.");text("estSeason",Number.isFinite(seasonM)?"~ "+fmtNum(seasonM)+" match":"Tidak konvergen");
+$("wrInput").value=state.forecast.wr;$("durationInput").value=state.forecast.duration;$("raiseAvg").value=state.forecast.raise;$("protectAvg").value=state.forecast.protect;let m=estimate(cur,Math.min(MAX,cur+(d.isActive&&!nightStopped()?Math.min(gap,d.remaining):0))),seasonM=estimate(cur,p.goal);text("estMatches",Number.isFinite(m)?fmtNum(m)+" match":"Tidak konvergen");text("estTime",Number.isFinite(m)?(m===0?(nightStopped()?"Sesi hari ini selesai":"Tidak ada sisa target harian"):"~ "+fmtNum(Math.round(m*state.forecast.duration/60*10)/10)+" jam bermain"):"Asumsi net bintang ≤ 0. Ubah WR atau point.");text("estSeason",Number.isFinite(seasonM)?"~ "+fmtNum(seasonM)+" match":"Tidak konvergen");
 let bars=Array.from({length:7},(_,i)=>{const k=addDay(today,i-6);return{k,net:k<p.startDate?0:daily(k,recs).net}}),scale=Math.max(1,...bars.map(x=>Math.abs(x.net)));const chart=$("chart");chart.replaceChildren();for(const {k,net} of bars){const col=document.createElement("div");col.className="chart-col";const area=document.createElement("div");area.className="bararea";const label=document.createElement("div");label.className="barlabel";label.textContent=(net>0?"+":"")+net;const bar=document.createElement("span");bar.className=net<0?"negative":net===0?"zero":"";bar.style.height=(Math.abs(net)/scale*78)+"%";area.append(label,bar);const day=document.createElement("small");day.textContent=fmt(k);col.append(area,day);chart.append(col)}
-const logDates=[...new Set(recs.map(l=>l.date))];let completed=logDates.filter(k=>{const dd=daily(k,recs);return dd.quota>0&&dd.net>=dd.quota}).length;text("completedDays",completed+" / "+logDates.length+" hari tercatat");const body=$("activityBody");body.replaceChildren();let display=[...recs].reverse().slice(0,allLogs?recs.length:10);for(const l of display){let tr=document.createElement("tr");for(const str of [fmt(l.date)+" · "+new Date(l.time).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}),TYPE[l.type],rankText(l.pos),(l.delta>0?"+":"")+l.delta]){let td=document.createElement("td");td.textContent=str;tr.append(td)}tr.lastChild.className="delta "+(l.delta>0?"pos":l.delta<0?"neg":"");body.append(tr)}text("activityCount",recs.length+" catatan");$("emptyLog").hidden=!!recs.length;$("showAll").hidden=recs.length<=10;text("showAll",allLogs?"Tampilkan 10 terbaru":"Lihat semua catatan");$("reminderTime").value=state.reminder;document.querySelector(".sidefoot b").textContent=p.season;
+const logDates=[...new Set(recs.map(l=>l.date))];let completed=logDates.filter(k=>{const dd=daily(k,recs);return dd.quota>0&&dd.net>=dd.quota}).length;text("completedDays",completed+" / "+logDates.length+" hari tercatat");const body=$("activityBody");body.replaceChildren();let display=[...recs].reverse().slice(0,allLogs?recs.length:10);for(const l of display){let tr=document.createElement("tr");for(const str of [fmt(l.date)+" · "+new Date(l.time).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}),TYPE[l.type],rankText(l.pos),(l.delta>0?"+":"")+l.delta]){let td=document.createElement("td");td.textContent=str;tr.append(td)}tr.lastChild.className="delta "+(l.delta>0?"pos":l.delta<0?"neg":"");body.append(tr)}text("activityCount",recs.length+" catatan");$("emptyLog").hidden=!!recs.length;$("showAll").hidden=recs.length<=10;text("showAll",allLogs?"Tampilkan 10 terbaru":"Lihat semua catatan");$("reminderTime").value=state.reminder;document.querySelector(".sidefoot b").textContent=p.season;renderPause();renderNight();syncGoal();
 }
-function addRecord(type,pos,date=dateKey()){if(state.demo){openPlan();toast("Atur rencana pribadi sebelum mencatat rank.");return}const before=positionAt(dateKey(),records());const entry={id:String(Date.now())+"-"+Math.random().toString(36).slice(2),date,time:Date.now(),type};if(type==="correction")entry.pos=pos;entry.oldPoints={...state.points};state.logs.push(entry);let after=positionAt(dateKey(),records());if(rank(before).tier!==rank(after).tier){normPoints(after,true)}else{const t=state.thresholds[rank(after).tier];if(type==="bonus"&&state.points.raise>=t.raise)state.points.raise=0;if(type==="protect"&&state.points.protect>=t.protect)state.points.protect=0;normPoints(after)}save();render();toast(TYPE[type]+" tercatat. "+rankText(after))}
+function addRecord(type,pos,date=dateKey()){if(state.demo){openPlan();toast("Atur rencana pribadi sebelum mencatat rank.");return}const before=positionAt(dateKey(),records());if(type!=="correction"&&nightStopped())delete state.nightStop;const entry={id:String(Date.now())+"-"+Math.random().toString(36).slice(2),date,time:Date.now(),type};if(type==="correction")entry.pos=pos;entry.oldPoints={...state.points};state.logs.push(entry);let after=positionAt(dateKey(),records());if(rank(before).tier!==rank(after).tier){normPoints(after,true)}else{const t=state.thresholds[rank(after).tier];if(type==="bonus"&&state.points.raise>=t.raise)state.points.raise=0;if(type==="protect"&&state.points.protect>=t.protect)state.points.protect=0;normPoints(after)}save();render();if(!checkDailyCrossing(entry,before)&&!checkAfterMatch(entry))toast(TYPE[type]+" tercatat. "+rankText(after))}
 function fillTiers(id){const el=$(id);for(const d of [...DIVS,{id:"Mythic",name:"Mythic / Honor / Glory / Immortal"}]){const o=document.createElement("option");o.value=d.id;o.textContent=d.name;el.append(o)}}
 function updateStarBounds(tierId,starId){const tier=$(tierId).value,el=$(starId),max=tier==="Mythic"?10000:DIVS.find(d=>d.id===tier).max;el.max=max;if(+el.value>max)el.value=max}
 fillTiers("startTier");fillTiers("actualTier");fillTiers("goalTier");for(const [t,s] of [["startTier","startStars"],["actualTier","actualStars"],["goalTier","goalStars"]])$(t).addEventListener("change",()=>updateStarBounds(t,s));
@@ -154,7 +311,7 @@ $("planForm").addEventListener("submit",e=>{e.preventDefault();let start=state.l
 function openRank(){if(state.demo){openPlan();return}const r=rank(positionAt(dateKey(),records()));$("actualTier").value=r.id;$("actualStars").value=r.stars;updateStarBounds("actualTier","actualStars");$("actualDate").min=state.plan.startDate;$("actualDate").max=dateKey();$("actualDate").value=dateKey();$("rankDialog").showModal()}
 $("correctRank").addEventListener("click",openRank);$("manualLog").addEventListener("click",openRank);$("rankForm").addEventListener("submit",e=>{e.preventDefault();const v=posFrom($("actualTier").value,+$("actualStars").value),d=$("actualDate").value;$("rankDialog").close();addRecord("correction",v,d)});
 document.querySelectorAll("[data-match]").forEach(b=>b.addEventListener("click",()=>addRecord(b.dataset.match)));
-$("undo").addEventListener("click",()=>{if(!state.logs.length)return;const l=state.logs.pop();if(l.oldPoints&&safeNum(l.oldPoints.raise,0,100000)&&safeNum(l.oldPoints.protect,0,100000))state.points=l.oldPoints;normPoints(positionAt(dateKey(),records()));save();render();toast("Catatan terakhir dibatalkan.")});
+$("undo").addEventListener("click",()=>{if(!state.logs.length)return;const l=state.logs.pop();if(l.date===dateKey()&&nightStopped()&&state.goalSeen===l.date){const d=daily(l.date,records());if(d.net<d.quota)delete state.nightStop}if(l.oldPoints&&safeNum(l.oldPoints.raise,0,100000)&&safeNum(l.oldPoints.protect,0,100000))state.points=l.oldPoints;normPoints(positionAt(dateKey(),records()));save();render();toast("Catatan terakhir dibatalkan.")});
 $("pointsForm").addEventListener("submit",e=>{e.preventDefault();if(state.demo){openPlan();return}const pos=positionAt(dateKey(),records()),th=state.thresholds[rank(pos).tier];state.points={raise:th.raise?Math.min(th.raise,Number($("raisingInput").value)||0):0,protect:Math.min(th.protect,Number($("protectInput").value)||0)};save();render();toast("Saldo point tersimpan.")});
 $("forecastForm").addEventListener("submit",e=>{e.preventDefault();state.forecast={wr:+$("wrInput").value,duration:+$("durationInput").value,raise:+$("raiseAvg").value,protect:+$("protectAvg").value};save();render();toast("Estimasi diperbarui.")});
 function download(name,data,type){const url=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
@@ -163,7 +320,344 @@ $("exportData").addEventListener("click",exportJSON);$("backupData").addEventLis
 $("resetData").addEventListener("click",()=>{if(!confirm("Reset semua rencana, point, dan riwayat? Ekspor backup dulu jika ingin menyimpan data."))return;state=fresh();save();render();toast("Data direset.");openPlan()});$("showAll").addEventListener("click",()=>{allLogs=!allLogs;render()});
 $("reminderForm").addEventListener("submit",e=>{e.preventDefault();const p=state.plan,t=dateKey();if(p.deadline<t)return toast("Deadline sudah lewat. Atur rencana baru.");const time=$("reminderTime").value;state.reminder=time;save();let first=t;while(first<=p.deadline&&!active(first,p.days))first=addDay(first,1);if(first>p.deadline)return toast("Tidak ada hari push tersisa.");const icsDate=k=>k.replaceAll("-","");const local=new Date(first+"T"+time+":00");let end=new Date(local.getTime()+15*60000);let until=new Date(p.deadline+"T23:59:59");const utc=d=>d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");const localStamp=d=>icsDate(dateKey(d))+"T"+String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0")+"00";const byday=[...p.days].sort().map(i=>["SU","MO","TU","WE","TH","FR","SA"][i]).join(",");let lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//RankSprint//Reminder//ID","CALSCALE:GREGORIAN","BEGIN:VEVENT","UID:ranksprint-"+Date.now()+"@local","DTSTAMP:"+utc(new Date()),"DTSTART:"+localStamp(local),"DTEND:"+localStamp(end),"RRULE:FREQ=WEEKLY;BYDAY="+byday+";UNTIL="+localStamp(until),"SUMMARY:Cek target push rank","DESCRIPTION:Buka RankSprint dan cek target bintang harian. Catat hasil rank aktual.","BEGIN:VALARM","TRIGGER:-PT0M","ACTION:DISPLAY","DESCRIPTION:Cek target RankSprint","END:VALARM","END:VEVENT","END:VCALENDAR"];download("RankSprint-pengingat.ics",lines.join("\r\n")+"\r\n","text/calendar;charset=utf-8");toast("Kalender disiapkan. Impor ke aplikasi kalender kamu.")});
 document.querySelectorAll(".nav a").forEach(a=>a.addEventListener("click",()=>{document.querySelectorAll(".nav a").forEach(x=>x.classList.remove("active"));a.classList.add("active")}));
-let lastDate=dateKey();setInterval(()=>{if(dateKey()!==lastDate){lastDate=dateKey();render()}},30000);render();if(!storageOkay)toast("Data browser tidak bisa dibaca. Gunakan impor backup jika tersedia.");
+// Data jeda bersifat opsional agar backup v1.0 tetap bisa dipakai.
+const MINUTE=60000;
+const isLoss=m=>m.type==="loss"||m.type==="protect";
+function pauseEnd(m){
+  return m&&Number.isSafeInteger(m.restUntil)&&m.restUntil>m.time&&m.restUntil<=m.time+121*MINUTE?m.restUntil:0;
+}
+function sessionInfo(now=Date.now()){
+  const matches=[];
+  for(let i=state.logs.length-1;i>=0;i--){
+    const m=state.logs[i];
+    if(m.type==="correction")continue;
+    const next=matches.at(-1)?.time??now;
+    const end=pauseEnd(m);
+    if((end&&next>=end)||(!end&&next-m.time>=60*MINUTE))break;
+    matches.push(m);
+  }
+  matches.reverse();
+  const last=matches.at(-1);
+  let streak=0,wins=0,shown=0;
+  for(const m of matches){
+    if(isLoss(m)){
+      streak++;wins=0;
+      if(m.alertShown===30||m.alertShown===60)shown=Math.max(shown,m.alertShown);
+    }else{
+      streak=0;
+      if(++wins>=2)shown=0;
+    }
+  }
+  const tail=matches.slice(-5);
+  const fourOfFive=tail.length===5&&tail.filter(isLoss).length>=4;
+  let minutes=streak>=4?60:streak>=3||(streak&&fourOfFive)?30:streak===2?10:0;
+  const reason=streak>=3||minutes===10?"Kamu kalah "+streak+" kali beruntun.":minutes?"Kamu kalah 4 dari 5 match terakhir.":"";
+  return{matches,last,shown,streak,minutes,reason,until:pauseEnd(last)};
+}
+function drawMatches(id,matches){
+  const strip=$(id);
+  strip.replaceChildren();
+  for(const m of matches){
+    const tag=document.createElement("span");
+    tag.className=isLoss(m)?"lost"+(m.type==="protect"?" safeLoss":""):"won";
+    tag.textContent=isLoss(m)?"L":"W";
+    tag.title=TYPE[m.type];tag.setAttribute("aria-label",TYPE[m.type]);strip.append(tag);
+  }
+}
+function timeLabel(ts){
+  const d=new Date(ts);
+  return String(d.getHours()).padStart(2,"0")+"."+String(d.getMinutes()).padStart(2,"0");
+}
+function whenLabel(ts){return dateKey(new Date(ts))===dateKey()?"hari ini":"besok"}
+function suggestedEnd(minutes){return Math.ceil(Date.now()/MINUTE)*MINUTE+minutes*MINUTE}
+let previewing=false,offer=null,displayedEnd=0;
+function offerPause(info,demo=false){
+  previewing=demo;offer=info;
+  text("pauseLabel",demo?"Contoh peringatan":"Pengingat jeda");
+  text("pauseTitle",info.minutes>=60?"Saatnya istirahat lebih lama.":"Jeda dulu, yuk.");
+  text("pauseReason",info.reason+" Ambil waktu sebentar sebelum mulai match berikutnya.");
+  text("pauseDuration",info.minutes+" menit");
+  const tail=info.matches.slice(-7);
+  const byId=new Map(records().map(r=>[r.id,r.delta]));
+  const diff=tail.reduce((d,m)=>d+(demo?(isLoss(m)?-1:1):byId.get(m.id)??0),0);
+  text("recentLabel",tail.length+" match terakhir");
+  text("recentDelta",(diff>0?"+":"")+diff+" ★");
+  drawMatches("recentMatches",tail);
+  text("pauseHint",demo?"Ini simulasi. Riwayat, bintang, dan timer kamu tetap sama.":"Hasil sudah tersimpan. Kalau masih kesal setelah jeda, kamu bisa berhenti untuk hari ini.");
+  text("acceptPause",demo?"Tutup contoh":"Mulai jeda "+info.minutes+" menit");
+  $("skipPause").hidden=demo;
+  updateOfferTime();
+  $("pauseModal").showModal();
+}
+function updateOfferTime(){
+  if(!offer)return;
+  displayedEnd=suggestedEnd(offer.minutes);
+  text("pauseClock",timeLabel(displayedEnd));text("pauseDay",whenLabel(displayedEnd)+" · waktu lokal");
+}
+function renderPause(){
+  const info=sessionInfo(),on=state.pauseEnabled!==false;
+  $("enablePause").checked=on;
+  text("pauseStatus",on?"Aktif":"Nonaktif");
+  $("sessionHead").hidden=!info.matches.length;
+  drawMatches("sessionMatches",info.matches.slice(-7));
+  text("sessionLabel",info.matches.length>7?"7 match terakhir":"Sesi ini");
+  const note=$("pauseNote");
+  note.hidden=nightStopped()||!on||!info.last||(!info.until&&!info.minutes);
+  note.classList.toggle("running",!!info.until);
+  if(note.hidden)return;
+  if(info.until){
+    const shownUntil=Math.ceil(info.until/MINUTE)*MINUTE;
+    text("pauseSummary","Jeda sampai pukul "+timeLabel(shownUntil)+" "+whenLabel(shownUntil));
+    text("pauseAction","Akhiri jeda");tickPause(info.until);
+  }else{
+    text("pauseSummary",info.reason);
+    text("pauseCountdown","Saran jeda "+info.minutes+" menit. Kamu tetap bisa mencatat hasil.");
+    text("pauseAction","Jeda "+info.minutes+" menit");
+  }
+}
+function tickPause(until){
+  const seconds=Math.max(0,Math.ceil((until-Date.now())/1000));
+  text("pauseCountdown","Sisa "+Math.floor(seconds/60)+" menit "+String(seconds%60).padStart(2,"0")+" detik · waktu lokal");
+}
+function beginPause(info){
+  const current=sessionInfo();
+  if(!info||!current.last||current.last.id!==info.last.id||!current.minutes||state.pauseEnabled===false)return;
+  current.last.restUntil=Date.now()+current.minutes*MINUTE;
+  save();renderPause();
+  toast("Jeda dimulai. Kamu tetap bisa mencatat match.");
+}
+function checkAfterMatch(entry){
+  if(entry.type==="correction")return false;
+  if(renderNight(true)){
+    const triggered=sessionInfo().minutes;
+    if(state.pauseEnabled!==false&&triggered>=30){entry.alertShown=triggered;save()}
+    return true;
+  }
+  if(state.pauseEnabled===false)return false;
+  const info=sessionInfo();
+  if(info.minutes===10){
+    toast("Dua kali kalah beruntun. Coba jeda 10 menit.");
+    return true;
+  }
+  if(info.minutes<30||info.minutes<=info.shown)return false;
+  entry.alertShown=info.minutes;
+  save();offerPause(info);return true;
+}
+$("previewPause").addEventListener("click",()=>offerPause({minutes:30,reason:"Kamu kalah 3 kali beruntun.",matches:[..."WLWLLL"].map(c=>({type:c==="W"?"win":"loss"}))},true));
+$("acceptPause").addEventListener("click",()=>{
+  $("pauseModal").close();if(!previewing)beginPause(offer);
+});
+$("pauseAction").addEventListener("click",()=>{
+  const info=sessionInfo();
+  if(info.until){delete info.last.restUntil;save();renderPause();toast("Jeda diakhiri.");}
+  else beginPause(info);
+});
+$("enablePause").addEventListener("change",()=>{
+  state.pauseEnabled=$("enablePause").checked;
+  const info=sessionInfo();
+  if(!state.pauseEnabled&&info.until)delete info.last.restUntil;
+  save();renderPause();
+});
+function refreshPause(){
+  if($("pauseModal").open){
+    if(!previewing&&sessionInfo().last?.id!==offer?.last?.id)$("pauseModal").close();
+    else if(suggestedEnd(offer.minutes)!==displayedEnd)updateOfferTime();
+  }
+  if($("sessionHead").hidden)return;
+  const info=sessionInfo();
+  if(info.until)tickPause(info.until);
+  else if(!info.last){
+    const finished=$("pauseNote").classList.contains("running");
+    renderPause();
+    if(finished)toast("Jeda selesai. Lanjutkan kalau sudah siap.");
+  }
+}
+setInterval(refreshPause,1000);
+document.addEventListener("visibilitychange",refreshPause);
+
+// Peluang menyentuh target setidaknya satu kali sebelum batas waktu.
+// Pada tiap langkah, gabungkan jalur dengan rank dan sisa efek point yang sama.
+function hitChance(start,goal,slots,wr,raising=false,shield=false){
+  if(start>=goal)return 1;
+  if(goal-start>slots+Number(raising))return 0;
+  let frontier=new Map([[start*4+2*Number(raising)+Number(shield),1]]),hit=0;
+  for(let i=0;i<slots&&frontier.size;i++){
+    const next=new Map();
+    function step(pos,flags,prob){
+      if(!prob)return;
+      if(pos>=goal){hit+=prob;return}
+      if(goal-pos>slots-i-1+Number(!!(flags&2)))return;
+      const key=pos*4+flags;
+      next.set(key,(next.get(key)||0)+prob);
+    }
+    for(const [code,prob] of frontier){
+      const pos=Math.floor(code/4),flags=code%4;
+      step(pos+1+Number(!!(flags&2)&&pos<MYTH),flags&1,prob*wr);
+      step(Math.max(0,pos-Number(!(flags&1))),flags&2,prob*(1-wr));
+    }
+    frontier=next;
+  }
+  return Math.max(0,Math.min(1,hit));
+}
+function nightModel(d,minutes,wr,duration,raise,protect,wait=0){
+  const per=duration+2,slots=Math.max(0,Math.floor((minutes-wait)/per));
+  const chance=hitChance(d.end,d.goal,slots,wr/100,raise,protect);
+  return{d,minutes,wr,per,raise,protect,wait,slots,chance,low:chance<=0.4000000001};
+}
+function nightSample(){
+  const start=posFrom("Legend-5",3);
+  return nightModel({begin:start,end:start+1,goal:start+3,net:1,remaining:2},45,60,18,false,false);
+}
+function nightData(){
+  const now=new Date(),day=dateKey(now);
+  if(state.demo||state.nightEnabled===false||now.getHours()<22)return null;
+  const recs=records(),d=daily(day,recs);
+  const last=recs.findLast(m=>m.date===day&&m.type!=="correction");
+  if(!d.isActive||!d.quota||!d.remaining||!last)return null;
+  const th=state.thresholds[rank(d.end).tier];
+  const end=new Date(now);end.setHours(24,0,0,0);
+  const minutes=Math.floor((end-now)/MINUTE);
+  const wait=Math.max(0,Math.ceil((pauseEnd(last)-now.getTime())/MINUTE));
+  const data=nightModel(d,minutes,state.forecast.wr,state.forecast.duration,
+     !!th.raise&&state.points.raise>=th.raise,state.points.protect>=th.protect,wait);
+  data.recent=now-last.time<60*MINUTE;
+  return data;
+}
+function pctLabel(p){
+  if(p>0&&p<0.001)return "<0,1%";
+  if(p>0.999&&p<1-1e-10)return ">99,9%";
+  return (100*p).toLocaleString("id-ID",{maximumFractionDigits:1})+"%";
+}
+function netText(n){return (n>0?"+":"")+n+" ★"}
+function nightStopped(){return state.nightStop===dateKey()}
+let nightDemo=false;
+function fillNight(a){
+  const {d,slots,minutes,raise,protect,wait,per,wr,chance}=a;
+  text("nightKind",nightDemo?"Simulasi · 23.15":"Akhir hari · "+timeLabel(Date.now()));
+  text("nightTitle","Cukup sampai di sini, yuk.");
+  let why="Kamu masih perlu "+d.remaining+" bintang bersih. ";
+  if(!slots)why+="Dengan durasi ini, waktu bermain sebelum pukul 00.00 kurang untuk satu match.";
+  else if(d.remaining>slots+Number(raise))why+="Bahkan kalau semua match tersisa menang, perkiraan waktunya belum cukup.";
+  else if(d.remaining===slots+Number(raise))why+="Kamu perlu menang di semua match yang masih muat sebelum pukul 00.00.";
+  else why+="Peluang mencapai target sebelum pukul 00.00 sudah kecil.";
+  text("nightWhy",why);text("nightTime",minutes?minutes+" mnt":"<1 mnt");
+  text("nightSlots",slots+" match");text("nightChance",pctLabel(chance));width("nightBar",chance*100);
+  text("nightRank",rankText(d.end));text("nightGoal",rankText(d.goal));text("nightNet",netText(d.net));
+  text("nightMessage",nightDemo?"Contoh saja. Mencoba tombol di bawah tidak mengubah data kamu.":d.net>0?"Kamu sudah naik "+d.net+" bintang hari ini. Simpan progres ini dan istirahat dulu.":"Tidak perlu mengejar kekurangan malam ini. Kamu bisa istirahat dan lanjut dari rank terakhir.");
+  const extras=[raise?"1 bonus raising":"",protect?"1 proteksi":"",wait?"jeda "+wait+" menit":""].filter(Boolean);
+  text("nightEstimate","Simulasi WR "+wr+"% · "+per+" menit/match termasuk antrean"+(extras.length?" · "+extras.join(" · "):" · tanpa bonus dan proteksi")+". Durasi dan hasil bisa berbeda.");
+}
+function showNight(a,preview=false){
+  if(!a||$("nightDialog").open)return;
+  nightDemo=preview;
+  if(!preview){state.nightSeen=dateKey();save()}
+  fillNight(a);$("nightDialog").showModal();
+}
+function renderNight(auto=false){
+  $("nightEnabled").checked=state.nightEnabled!==false;
+  text("nightState",$("nightEnabled").checked?"Aktif":"Nonaktif");
+  text("nightParams","Simulasi saat ini memakai WR "+state.forecast.wr+"% dan "+state.forecast.duration+" menit bermain + 2 menit antrean per match.");
+  const strip=$("nightStrip"),stopped=nightStopped(),a=nightData();
+  if($("nightDialog").open&&!nightDemo){
+    if(!a||!a.low||stopped)$("nightDialog").close();
+    else fillNight(a);
+  }
+  strip.hidden=!stopped&&!a;
+  if(stopped){
+    const finished=daily(dateKey(),records());text("dailyStatus",finished.quota>0&&finished.net>=finished.quota?"Tercapai · selesai":"Selesai hari ini");text("dailyHelp","Rank terakhir tersimpan. Target awal tetap tercatat.");
+    text("nightHeadline",finished.quota>0&&finished.net>=finished.quota?"Target tercapai. Sesi hari ini selesai.":"Sesi hari ini selesai");
+    text("nightCaption","Progres sudah tersimpan. Kamu bisa melanjutkan kapan saja.");
+    text("nightDetails","Buka lagi");$("nightDetails").hidden=false;
+    return false;
+  }
+  if(!a)return false;
+  text("nightHeadline",a.low?"Pertimbangkan berhenti untuk hari ini":"Perkiraan hingga pukul 00.00");
+  text("nightCaption",a.d.remaining+" ★ lagi · sekitar "+a.slots+" match tersisa · peluang "+pctLabel(a.chance));
+  $("nightDetails").hidden=!a.low;text("nightDetails","Lihat saran");
+  if(auto&&a.low&&a.recent&&state.nightSeen!==dateKey()&&!document.hidden&&!document.querySelector("dialog[open]")){
+    showNight(a);return true;
+  }
+  return false;
+}
+$("tryNight").addEventListener("click",()=>showNight(nightSample(),true));
+$("nightEnabled").addEventListener("change",()=>{
+  state.nightEnabled=$("nightEnabled").checked;save();renderNight();
+});
+function dismissNight(stop){
+  $("nightDialog").close();
+  if(nightDemo)return;
+  if(stop){
+    state.nightStop=dateKey();save();render();toast("Rank terakhir tersimpan. Selamat istirahat!");
+  }else toast("Pengingat akhir hari dibisukan sampai besok.");
+}
+$("nightStop").addEventListener("click",()=>dismissNight(true));
+$("nightIgnore").addEventListener("click",()=>dismissNight(false));
+$("nightX").addEventListener("click",()=>dismissNight(false));
+$("nightDialog").addEventListener("cancel",e=>{e.preventDefault();dismissNight(false)});
+$("nightDetails").addEventListener("click",()=>{
+  if(nightStopped()){delete state.nightStop;save();render();return}
+  const a=nightData();if(a?.low)showNight(a);
+});
+let lastMinute=Math.floor(Date.now()/MINUTE);
+function refreshNight(force=false){
+  const minute=Math.floor(Date.now()/MINUTE);
+  if(!force&&lastMinute===minute)return;
+  lastMinute=minute;
+  if(lastDate!==dateKey()){lastDate=dateKey();render()}
+  if(!document.hidden)renderNight(true);
+}
+setInterval(()=>refreshNight(),1000);
+document.addEventListener("visibilitychange",()=>refreshNight(true));
+
+// Use the same daily baseline as the dashboard, including promotion and bonus stars.
+let goalExample=false,goalDay="";
+function syncGoal(){
+  $("goalEnabled").checked=state.goalEnabled!==false;
+  text("goalStatus",$("goalEnabled").checked?"Aktif":"Nonaktif");
+  if($("goalDialog").open&&!goalExample&&goalDay!==dateKey())$("goalDialog").close();
+}
+function openGoalDialog(d,preview=false){
+  goalExample=preview;
+  goalDay=dateKey();
+  text("goalKind",preview?"Contoh · target harian":"Target harian");
+  text("goalTitle",d.net>d.quota?"Target hari ini terlampaui!":"Target hari ini tercapai!");
+  text("goalEarned",netText(d.net));
+  text("goalPlanned","dari target +"+d.quota+" ★");
+  text("goalBegin",rankText(d.begin));
+  text("goalMinimum",rankText(d.goal));
+  text("goalActual",rankText(d.end));
+  text("goalHint",preview?"Ini simulasi. Kedua tombol di bawah hanya menutup contoh.":!storageOkay?"Penyimpanan browser bermasalah. Ekspor riwayat untuk mencadangkan progres.":d.end>=state.plan.goal?"Target season juga sudah tercapai. Selamat!":"Kalau lanjut main, hasil berikutnya tetap dihitung. Pengingat target ini tidak akan muncul lagi hari ini.");
+  $("goalDialog").showModal();
+}
+function checkDailyCrossing(entry,before){
+  const today=dateKey();
+  if(state.demo||state.goalEnabled===false||entry.date!==today||state.goalSeen===today||nightStopped())return false;
+  const d=daily(today,records());
+  if(!d.isActive||d.quota<=0||before>=d.goal||d.end<d.goal)return false;
+  state.goalSeen=today;save();
+  openGoalDialog(d);return true;
+}
+function dismissGoal(stop){
+  $("goalDialog").close();
+  if(goalExample||goalDay!==dateKey())return;
+  if(stop){
+    state.nightStop=goalDay;save();render();
+    toast(storageOkay?"Sesi selesai. Progres hari ini tersimpan.":"Sesi selesai. Ekspor data untuk menyimpan progres.");
+  }else toast("Kamu bisa lanjut mencatat match.");
+}
+$("tryGoal").addEventListener("click",()=>{
+  const begin=posFrom("Legend-5",3);
+  openGoalDialog({begin,goal:begin+3,end:begin+3,net:3,quota:3},true);
+});
+$("goalEnabled").addEventListener("change",()=>{
+  state.goalEnabled=$("goalEnabled").checked;save();syncGoal();
+});
+$("goalFinish").addEventListener("click",()=>dismissGoal(true));
+$("goalContinue").addEventListener("click",()=>dismissGoal(false));
+$("goalDismiss").addEventListener("click",()=>dismissGoal(false));
+$("goalDialog").addEventListener("cancel",e=>{e.preventDefault();dismissGoal(false)});
+
+let lastDate=dateKey();setInterval(()=>{if(dateKey()!==lastDate){lastDate=dateKey();render()}},30000);render();renderNight(true);if(!storageOkay)toast("Data browser tidak bisa dibaca. Gunakan impor backup jika tersedia.");
 </script>
 </body>
 </html>
